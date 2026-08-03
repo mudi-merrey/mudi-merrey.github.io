@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Khalid Abdallah — Software Engineering Portfolio</title>
+<meta name="description" content="Ahmed Khalid Abdallah — software engineering student at APU, Kuala Lumpur. Group Leader on every team build. Open for internship Sep–Dec 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFB224'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' font-weight='bold' fill='%230C1220' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C1220;
+    --panel:#131B2E;
+    --panel-2:#182238;
+    --line:rgba(148,163,199,.14);
+    --line-strong:rgba(148,163,199,.28);
+    --text:#E9EDF7;
+    --muted:#98A4C0;
+    --amber:#FFB224;
+    --amber-soft:rgba(255,178,36,.12);
+    --mint:#41D99C;
+    --mint-soft:rgba(65,217,156,.12);
+    --blue:#6C9BFF;
+    --blue-soft:rgba(108,155,255,.12);
+    --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+    --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+    --mono:"JetBrains Mono","Courier New",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-padding-top:76px}
+  @media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+  }
+  ::selection{background:var(--amber);color:#141000}
+  a{color:var(--blue)}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ============ app frame ============ */
+  .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+
+  /* ---- sidebar ---- */
+  .side{
+    border-right:1px solid var(--line);
+    background:linear-gradient(180deg,#101828 0%,#0C1220 100%);
+    padding:22px 16px;
+    display:flex;flex-direction:column;gap:26px;
+    position:sticky;top:0;height:100vh;
+  }
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--amber);color:#141000;
+    display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:15px;
+  }
+  .logo .name{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.15}
+  .logo .name small{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side nav a{
+    display:flex;align-items:center;gap:11px;
+    padding:9px 11px;border-radius:9px;
+    color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+    border:1px solid transparent;
+  }
+  .side nav a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .side nav a:hover{color:var(--text);background:var(--panel-2);border-color:var(--line)}
+  .side .login{
+    margin-top:auto;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);padding:12px;display:flex;gap:10px;align-items:center;
+  }
+  .side .login .av{
+    width:32px;height:32px;border-radius:50%;flex:none;
+    background:var(--blue-soft);color:var(--blue);
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;
+  }
+  .side .login p{font-size:12px;line-height:1.35}
+  .side .login p b{font-weight:600}
+  .side .login p span{color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+
+  /* ---- main column ---- */
+  .main{min-width:0}
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px clamp(18px,4vw,40px);
+    background:rgba(12,18,32,.86);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .crumb{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .crumb b{color:var(--text);font-weight:500}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--amber);background:var(--amber-soft);
+    border:1px solid rgba(255,178,36,.35);border-radius:999px;
+    padding:7px 13px;white-space:nowrap;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+  @media (prefers-reduced-motion: no-preference){
+    .dot{animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,178,36,.5)}55%{box-shadow:0 0 0 6px rgba(255,178,36,0)}}
+  }
+
+  .wrap{padding:0 clamp(18px,4vw,40px) 40px;max-width:1120px}
+  section{padding:56px 0 8px}
+  .eyebrow{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:16px;
+    background:var(--panel);
+  }
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:26px}
+
+  /* ============ overview ============ */
+  .hero{padding-top:60px}
+  h1{
+    font-family:var(--display);font-weight:700;letter-spacing:-.02em;
+    font-size:clamp(38px,6vw,64px);line-height:1.04;max-width:17ch;
+  }
+  h1 em{font-style:normal;color:var(--amber)}
+  .hero .lede{margin:20px 0 26px;max-width:60ch;color:var(--muted);font-size:17px}
+  .hero .lede strong{color:var(--text);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.05em;
+    text-decoration:none;border-radius:10px;padding:13px 20px;
+    border:1px solid var(--line-strong);color:var(--text);background:var(--panel);
+    transition:transform .16s,border-color .16s,background .16s;
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--muted)}
+  .btn.primary{background:var(--amber);border-color:var(--amber);color:#141000;font-weight:500}
+  .btn.primary:hover{background:#FFC24E;border-color:#FFC24E}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+  .stat{
+    border:1px solid var(--line);border-radius:14px;background:var(--panel);
+    padding:18px 18px 15px;position:relative;overflow:hidden;
+  }
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .2s}
+  .stat:hover::before{background:var(--amber)}
+  .stat .v{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05}
+  .stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.5}
+
+  /* ============ chips ============ */
+  .chip{
+    display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:4px 8px;
+  }
+  .chip.amber{color:var(--amber);background:var(--amber-soft);border:1px solid rgba(255,178,36,.35)}
+  .chip.mint{color:var(--mint);background:var(--mint-soft);border:1px solid rgba(65,217,156,.35)}
+  .chip.blue{color:var(--blue);background:var(--blue-soft);border:1px solid rgba(108,155,255,.35)}
+
+  /* ============ featured module ============ */
+  .featured{
+    border:1px solid var(--line-strong);border-radius:18px;background:var(--panel);
+    overflow:hidden;
+  }
+  .featured .head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+    padding:18px 24px;border-bottom:1px solid var(--line);background:var(--panel-2);
+  }
+  .featured .head h3{font-family:var(--display);font-weight:600;font-size:20px;margin-right:auto}
+  .featured .cols{display:grid;grid-template-columns:1fr 1fr}
+  .demo{
+    padding:24px;border-right:1px solid var(--line);
+    background:radial-gradient(80% 65% at 50% 30%, #1A2440 0%, var(--panel) 70%);
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .demo .stage{display:grid;place-items:center;min-height:280px}
+  .demo svg{width:min(100%,330px);height:auto;display:block}
+  @media (prefers-reduced-motion: no-preference){
+    .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite}
+    @keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+  }
+  .ctl-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);
+    background:var(--panel-2);border:1px solid var(--line-strong);border-radius:8px;
+    padding:8px 13px;display:inline-flex;align-items:center;gap:7px;
+    transition:color .15s,border-color .15s,background .15s;
+  }
+  .seg button:hover{color:var(--text)}
+  .seg button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#141000;font-weight:500}
+  .seg .fdot{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+  .swatches{display:flex;gap:9px}
+  .swatches button{
+    width:26px;height:26px;border-radius:50%;border:2px solid transparent;
+    outline:1px solid var(--line-strong);outline-offset:2px;
+  }
+  .swatches button[aria-pressed="true"]{outline:2px solid var(--amber)}
+  .state-out{
+    font-family:var(--mono);font-size:10.5px;color:var(--mint);
+    background:#0A101E;border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;overflow-x:auto;white-space:nowrap;
+  }
+  .state-out b{color:var(--muted);font-weight:400}
+  .about{padding:24px}
+  .about ul{list-style:none;margin:2px 0 20px}
+  .about li{position:relative;padding-left:22px;margin-bottom:12px;color:var(--muted);font-size:15px}
+  .about li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:3px;background:var(--amber)}
+  .about li strong{color:var(--text);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 9px;
+    background:var(--panel-2);
+  }
+  .about .links{margin-top:20px}
+
+  /* ============ project registry ============ */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{
+    border:1px solid var(--line);border-radius:16px;background:var(--panel);
+    padding:22px 22px 18px;display:flex;flex-direction:column;
+    transition:transform .16s,border-color .16s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .card .row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .card h3{font-family:var(--display);font-weight:600;font-size:18.5px;line-height:1.2}
+  .card .chips{display:flex;gap:6px;flex:none;padding-top:2px}
+  .card .meta{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .card p.desc{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .card .tags{margin-top:auto}
+  .card .code-link{
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    color:var(--blue);text-decoration:none;margin-top:14px;display:inline-block;
+  }
+  .card .code-link:hover{text-decoration:underline}
+
+  /* ============ skills ============ */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .skill{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
+  .skill h3{
+    font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:9px;
+  }
+  .skill p{font-size:14px;color:var(--muted)}
+
+  /* ============ records ============ */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}
+  .panel h3{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:4px}
+  .panel .sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .panel p{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .panel p strong{color:var(--text);font-weight:600}
+  .awards{list-style:none}
+  .awards li{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:10px 0;border-bottom:1px dashed var(--line);
+    font-size:13.5px;color:var(--text);
+  }
+  .awards li:last-child{border-bottom:none}
+  .awards .when{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap;padding-top:3px}
+
+  /* ============ contact ============ */
+  .contact-panel{
+    border:1px solid rgba(255,178,36,.4);border-radius:18px;
+    background:linear-gradient(135deg, rgba(255,178,36,.10) 0%, var(--panel) 55%);
+    padding:clamp(28px,5vw,48px);text-align:center;
+  }
+  .contact-panel h2{margin-bottom:12px}
+  .contact-panel p{max-width:52ch;margin:0 auto 26px;color:var(--muted)}
+  .contact-panel p strong{color:var(--text)}
+  .foot{
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:26px 0 8px;color:var(--muted);
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  }
+
+  /* ============ reveal ============ */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .card,.btn,.stat::before{transition:none}
+  }
+
+  /* ============ responsive ============ */
+  @media (max-width:940px){
+    .app{grid-template-columns:1fr}
+    .side{
+      position:sticky;height:auto;flex-direction:row;align-items:center;
+      gap:14px;padding:12px 16px;border-right:none;border-bottom:1px solid var(--line);
+      z-index:50;overflow-x:auto;
+    }
+    .side nav{flex-direction:row;gap:2px}
+    .side nav a{padding:8px 10px;font-size:13px}
+    .side nav a svg{display:none}
+    .side .login{display:none}
+    .topbar{position:static}
+    .featured .cols{grid-template-columns:1fr}
+    .demo{border-right:none;border-bottom:1px solid var(--line)}
+    .stats{grid-template-columns:1fr 1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .edu-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    h1{font-size:clamp(34px,9vw,44px)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= sidebar ================= -->
+  <aside class="side">
+    <a class="logo" href="#overview">
+      <span class="mark">AK</span>
+      <span class="name">Ahmed Khalid<br>Abdallah <small>ADMIN · V2026.8</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+      <a href="#featured"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.3L20 9l-4 4 1 5.7L12 16l-5 2.7L8 13 4 9l5.6-.7z"/></svg>Featured module</a>
+      <a href="#projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projects</a>
+      <a href="#skills"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Skills</a>
+      <a href="#education"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Education</a>
+      <a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+    </nav>
+    <div class="login">
+      <span class="av">R</span>
+      <p><b>Recruiter</b><br><span>role: viewer · read access</span></p>
+    </div>
+  </aside>
+
+  <!-- ================= main ================= -->
+  <div class="main">
+    <div class="topbar">
+      <span class="crumb">ahmed / portfolio / <b>overview</b></span>
+      <span class="pill"><span class="dot"></span>Open for internship · Sep–Dec 2026</span>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ---------- overview ---------- -->
+      <section class="hero" id="overview">
+        <h1>I build the module <em>everyone else avoids.</em></h1>
+        <p class="lede">Software engineering student at Asia Pacific University, Kuala Lumpur. In every team build I take the hardest slice — the Admin panel, the Manager console, the customer-facing core — and I've been <strong>Group Leader on every one of them</strong>. Flutter, React/Node, Java, C#, SQL Server.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#featured">Try the featured module ↓</a>
+          <a class="btn" href="mailto:akmerrey@gmail.com">Email me</a>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><div class="v">3.84</div><div class="l">CGPA — B.SE, Asia Pacific University</div></div>
+          <div class="stat reveal"><div class="v">3</div><div class="l">Platforms — mobile · web · desktop</div></div>
+          <div class="stat reveal"><div class="v">100%</div><div class="l">Of team builds led as Group Leader</div></div>
+          <div class="stat reveal"><div class="v">Sep–Dec</div><div class="l">2026 — internship availability, KL</div></div>
+        </div>
+      </section>
+
+      <!-- ---------- featured module ---------- -->
+      <section id="featured">
+        <span class="eyebrow">Featured module</span>
+        <h2>AriGateaux — Custom Cake Ordering App</h2>
+        <div class="featured reveal">
+          <div class="head">
+            <h3>Live demo: the cake designer</h3>
+            <span class="chip amber">Group Leader</span>
+            <span class="chip mint">Shipped · Jun–Aug 2026</span>
+          </div>
+          <div class="cols">
+            <div class="demo">
+              <div class="stage" aria-live="polite">
+                <svg id="cake" viewBox="0 0 340 320" role="img" aria-label="Cake preview drawn live from the controls below"></svg>
+                <noscript><p style="color:var(--muted);font-size:14px">Enable JavaScript to run the demo.</p></noscript>
+              </div>
+              <div>
+                <p class="ctl-label">Tiers</p>
+                <div class="seg" id="tierSeg" role="group" aria-label="Number of tiers">
+                  <button data-tiers="1" aria-pressed="false">1</button>
+                  <button data-tiers="2" aria-pressed="false">2</button>
+                  <button data-tiers="3" aria-pressed="true">3</button>
+                </div>
+              </div>
+              <div>
+                <p class="ctl-label">Flavour — shown in the cut</p>
+                <div class="seg" id="flavSeg" role="group" aria-label="Sponge flavour">
+                  <button data-flav="chocolate" data-c="#6B4226" aria-pressed="true"><span class="fdot" style="background:#6B4226"></span>Chocolate</button>
+                  <button data-flav="red velvet" data-c="#9B2C3B" aria-pressed="false"><span class="fdot" style="background:#9B2C3B"></span>Red velvet</button>
+                  <button data-flav="pandan" data-c="#3E9B5F" aria-pressed="false"><span class="fdot" style="background:#3E9B5F"></span>Pandan</button>
+                  <button data-flav="vanilla" data-c="#E3D08F" aria-pressed="false"><span class="fdot" style="background:#E3D08F"></span>Vanilla</button>
+                </div>
+              </div>
+              <div>
+                <p class="ctl-label">Frosting</p>
+                <div class="swatches" id="frostSeg" role="group" aria-label="Frosting colour">
+                  <button data-c="#F3E9DA" style="background:#F3E9DA" aria-label="Cream frosting" aria-pressed="true"></button>
+                  <button data-c="#F2C4D8" style="background:#F2C4D8" aria-label="Blush frosting" aria-pressed="false"></button>
+                  <button data-c="#C9E8D4" style="background:#C9E8D4" aria-label="Mint frosting" aria-pressed="false"></button>
+                  <button data-c="#D9CFF0" style="background:#D9CFF0" aria-label="Lilac frosting" aria-pressed="false"></button>
+                  <button data-c="#BFD9F2" style="background:#BFD9F2" aria-label="Sky frosting" aria-pressed="false"></button>
+                </div>
+              </div>
+              <div>
+                <p class="ctl-label">Topper</p>
+                <div class="seg"><button id="topperBtn" aria-pressed="true">🕯 Candles</button></div>
+              </div>
+              <p class="state-out" id="stateOut"></p>
+            </div>
+            <div class="about">
+              <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px">This widget is a miniature of the real thing: in AriGateaux, every cake preview is <strong style="color:var(--text)">drawn from state at runtime with Flutter CustomPainter</strong> — no image assets anywhere. What I built as Group Leader of the 3-person team:</p>
+              <ul>
+                <li><strong>The full customer module</strong> — auth, catalogue, designer, checkout, order tracking, profile — on MVVM + Provider.</li>
+                <li><strong>Map-based bakery matching</strong> at checkout (flutter_map + geolocation) with an animated search view and urgency pricing for rush orders.</li>
+                <li><strong>Real-time order timeline</strong> with in-app notifications driven by Firestore stream diffing.</li>
+                <li><strong>Reviews, disputes, responsive tablet layouts</strong>, unit-tested pricing logic — and all three role branches (Customer, Baker, Admin) merged into one codebase.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span>
+                <span class="tag">Provider</span><span class="tag">MVVM</span>
+              </div>
+              <div class="links">
+                <!-- TODO: point this at the AriGateaux repo once it's public -->
+                <a class="btn" href="https://github.com/mudi-merrey" target="_blank" rel="noopener">View code ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- project registry ---------- -->
+      <section id="projects">
+        <span class="eyebrow">Project registry</span>
+        <h2>More builds</h2>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="row"><h3>Assessment Feedback System</h3><span class="chips"><span class="chip amber">Lead</span></span></div>
+            <p class="meta">Admin module · Java Swing · Jan–Feb 2026</p>
+            <p class="desc">Admin subsystem of a four-role academic platform: a six-panel dashboard for users, lecturer assignment, grading, and classes — plus a configurable grading engine with overlap validation and role-based CRUD with regex-validated fields.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">OOP</span></div>
+            <!-- TODO: replace with the repo URL -->
+            <a class="code-link" href="https://github.com/mudi-merrey" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="card reveal">
+            <div class="row"><h3>Cyber-Attack &amp; Ransomware Trend Analysis</h3><span class="chips"><span class="chip blue">Solo</span></span></div>
+            <p class="meta">Data analysis · R · Jan–Feb 2026</p>
+            <p class="desc">Cleaned and merged a 540K-record dataset across CSV, Excel, and TSV sources, then tested regional-distribution and ransom-trend hypotheses (Chi-Square, p &lt; 0.001; Spearman) — surfacing a bimodal ransom-pricing pattern.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">dplyr</span><span class="tag">ggplot2</span><span class="tag">tidyr</span></div>
+            <!-- TODO: replace with the repo URL -->
+            <a class="code-link" href="https://github.com/mudi-merrey" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="card reveal">
+            <div class="row"><h3>Recreation Facilities Management System</h3><span class="chips"><span class="chip amber">Lead</span></span></div>
+            <p class="meta">Manager module · C# · Jun–Aug 2025</p>
+            <p class="desc">Manager module of a four-role desktop application — users, facilities, and supplies approvals — on SQL Server, with referential-integrity checks and cascade-deletion prevention protecting linked booking records. Led a 5-person team through delivery.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">SQL Server</span></div>
+            <!-- TODO: replace with the repo URL -->
+            <a class="code-link" href="https://github.com/mudi-merrey" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+
+          <article class="card reveal">
+            <div class="row"><h3>Expense Tracker Web App</h3><span class="chips"><span class="chip blue">Solo</span></span></div>
+            <p class="meta">Full-stack · React + Node · May 2026</p>
+            <p class="desc">A React frontend consuming a REST API from a Node.js/Express backend, with category-based expense logging and a filterable history view.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span></div>
+            <!-- TODO: replace with the repo URL -->
+            <a class="code-link" href="https://github.com/mudi-merrey" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- skills ---------- -->
+      <section id="skills">
+        <span class="eyebrow">Capabilities</span>
+        <h2>Technical skills</h2>
+        <div class="skills reveal">
+          <div class="skill"><h3>Languages</h3><p>Python · Java · C# · JavaScript · Dart · R</p></div>
+          <div class="skill"><h3>Frontend &amp; Mobile</h3><p>React · Flutter · HTML &amp; CSS</p></div>
+          <div class="skill"><h3>Backend &amp; Data</h3><p>Node.js · REST APIs · Microsoft SQL Server · Firebase (Firestore) · SQLite</p></div>
+          <div class="skill"><h3>Data Analysis</h3><p>dplyr · tidyr · ggplot2 · hypothesis testing (Chi-Square, Spearman, linear regression)</p></div>
+          <div class="skill"><h3>AI-Assisted Development</h3><p>Claude Code · GitHub Copilot</p></div>
+          <div class="skill"><h3>Tools &amp; Spoken Languages</h3><p>Git · GitHub · Cisco Packet Tracer — English, Arabic, Swahili</p></div>
+        </div>
+      </section>
+
+      <!-- ---------- education ---------- -->
+      <section id="education">
+        <span class="eyebrow">Records</span>
+        <h2>Education &amp; recognition</h2>
+        <div class="edu-grid">
+          <div class="panel reveal">
+            <h3>Bachelor of Software Engineering</h3>
+            <p class="sub">Asia Pacific University (APU), Kuala Lumpur · Nov 2024 — Nov 2027 (expected)</p>
+            <p><strong>CGPA 3.84.</strong> Coursework: Data Structures &amp; Algorithms, Databases, OOP, Software Architecture &amp; Testing, Systems Analysis &amp; Design.</p>
+          </div>
+          <div class="panel reveal">
+            <h3>Awards &amp; certifications</h3>
+            <p class="sub">Selected</p>
+            <ul class="awards">
+              <li><span>Google AI Essentials Specialization — Google, via Coursera</span><span class="when">Jul 2026</span></li>
+              <li><span>MY5G Ericsson Malaysia Pioneers Programme, Modules 1–3 — Ericsson &amp; Digital Nasional</span><span class="when">Dec 2025</span></li>
+              <li><span>Certificate of Appreciation — Peer Leader, Adapted Classwide Peer Tutoring, APU</span><span class="when">2025</span></li>
+              <li><span>2nd Place — QuizVenture (MathVenture, SOMAQS, APU)</span><span class="when">Jun 2025</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- contact ---------- -->
+      <section id="contact">
+        <div class="contact-panel reveal">
+          <h2>Add me to your team.</h2>
+          <p>I'm looking for a software engineering internship from <strong>September to December 2026</strong>, based in Kuala Lumpur. If your team ships real software, I want in.</p>
+          <div class="cta-row" style="justify-content:center">
+            <a class="btn primary" href="mailto:akmerrey@gmail.com">akmerrey@gmail.com</a>
+            <a class="btn" href="https://github.com/mudi-merrey" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://linkedin.com/in/ahmed-khalid-48aa5133a" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <div class="foot">
+          <span>© <span id="yr">2026</span> Ahmed Khalid Abdallah</span>
+          <span>Designed &amp; built from scratch · Rev B</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- cake designer demo ---------- */
+  var state = { tiers: 3, flavor: 'chocolate', flavorColor: '#6B4226', frosting: '#F3E9DA', topper: true };
+
+  function mix(a, b, t) {
+    function h(c){ c = c.replace('#',''); return [parseInt(c.substr(0,2),16), parseInt(c.substr(2,2),16), parseInt(c.substr(4,2),16)]; }
+    var A = h(a), B = h(b), out = A.map(function(v,i){ return Math.round(v + (B[i]-v)*t); });
+    return '#' + out.map(function(v){ return v.toString(16).padStart(2,'0'); }).join('');
+  }
+
+  function renderCake() {
+    var widths = {1:[196], 2:[204,148], 3:[208,156,108]}[state.tiers];
+    var H = 52, cx = 170, y = 262, parts = [];
+    var frost = state.frosting;
+    var dark = mix(frost, '#0C1220', .35);
+    var light = mix(frost, '#FFFFFF', .4);
+
+    parts.push('<ellipse cx="170" cy="268" rx="132" ry="14" fill="#1B2540" stroke="rgba(148,163,199,.3)"/>');
+
+    var topY = 0, topW = 0;
+    for (var i = 0; i < state.tiers; i++) {
+      var w = widths[i], x = cx - w/2;
+      y -= H;
+      parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+H+'" rx="10" fill="'+frost+'" stroke="'+dark+'" stroke-width="1.5"/>');
+      /* drip band */
+      parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="15" rx="8" fill="'+light+'"/>');
+      var n = Math.round(w/26);
+      for (var k = 0; k < n; k++) {
+        var sx = x + (k + 0.5) * (w/n);
+        parts.push('<circle cx="'+sx+'" cy="'+(y+15)+'" r="6.5" fill="'+light+'"/>');
+      }
+      if (i === state.tiers - 1) { topY = y; topW = w; }
+    }
+
+    /* section cut revealing the sponge */
+    var ax = cx + topW * 0.17, half = 15, depth = H * 0.78;
+    var sd = mix(state.flavorColor, '#0C1220', .3);
+    parts.push('<path d="M'+(ax-half)+','+topY+' L'+(ax+half)+','+topY+' L'+ax+','+(topY+depth)+' Z" fill="'+state.flavorColor+'" stroke="'+sd+'" stroke-width="1.4"/>');
+    [12, 24].forEach(function(o){
+      var hw = half * (1 - o/depth);
+      parts.push('<line x1="'+(ax-hw)+'" y1="'+(topY+o)+'" x2="'+(ax+hw)+'" y2="'+(topY+o)+'" stroke="#F6E7CE" stroke-width="2"/>');
+    });
+
+    /* candles */
+    if (state.topper) {
+      [-24, 0, 24].forEach(function(dx){
+        var bx = cx + dx;
+        parts.push('<rect x="'+(bx-3)+'" y="'+(topY-20)+'" width="6" height="20" rx="2" fill="#F6F1E4" stroke="'+mix('#F6F1E4','#0C1220',.3)+'"/>');
+        parts.push('<line x1="'+(bx-3)+'" y1="'+(topY-13)+'" x2="'+(bx+3)+'" y2="'+(topY-11)+'" stroke="#E48AA8" stroke-width="2"/>');
+        parts.push('<ellipse class="flame" cx="'+bx+'" cy="'+(topY-26)+'" rx="3.4" ry="6" fill="#FFC94D"/>');
+      });
+    }
+
+    document.getElementById('cake').innerHTML = parts.join('');
+    document.getElementById('stateOut').innerHTML =
+      '<b>state =</b> ' + JSON.stringify({ tiers: state.tiers, flavor: state.flavor, frosting: state.frosting, topper: state.topper })
+      + ' <b>→ redrawn</b>';
+  }
+
+  function wireSeg(id, onPick) {
+    var seg = document.getElementById(id);
+    seg.addEventListener('click', function(e){
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      seg.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      onPick(btn);
+      renderCake();
+    });
+  }
+  wireSeg('tierSeg', function(b){ state.tiers = parseInt(b.dataset.tiers, 10); });
+  wireSeg('flavSeg', function(b){ state.flavor = b.dataset.flav; state.flavorColor = b.dataset.c; });
+  wireSeg('frostSeg', function(b){ state.frosting = b.dataset.c; });
+  document.getElementById('topperBtn').addEventListener('click', function(){
+    state.topper = !state.topper;
+    this.setAttribute('aria-pressed', String(state.topper));
+    renderCake();
+  });
+  renderCake();
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+</script>
+</body>
+</html>
