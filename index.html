@@ -167,8 +167,9 @@
     padding:18px 24px;border-bottom:1px solid var(--line);background:var(--panel-2);
   }
   .featured .head h3{font-family:var(--display);font-weight:600;font-size:20px;margin-right:auto}
-  .featured .cols{display:grid;grid-template-columns:1fr 1fr}
+  .featured .cols{display:grid;grid-template-columns:1.35fr 1fr}
   .demo{
+    min-width:0;
     padding:24px;border-right:1px solid var(--line);
     background:radial-gradient(80% 65% at 50% 30%, #1A2440 0%, var(--panel) 70%);
     display:flex;flex-direction:column;gap:14px;
@@ -181,20 +182,7 @@
     @keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
     .demo .stage.pop svg{animation:pop .34s cubic-bezier(.34,1.56,.64,1)}
     @keyframes pop{0%{transform:scale(.94) rotate(-1deg)}60%{transform:scale(1.03) rotate(.6deg)}100%{transform:none}}
-    .readout.bump{animation:bump .3s ease}
-    @keyframes bump{0%{background:rgba(65,217,156,.16)}100%{background:#0A101E}}
   }
-  .readout{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    background:#0A101E;border:1px solid var(--line);border-radius:9px;padding:11px 13px;
-  }
-  .readout .price{font-family:var(--display);font-weight:700;font-size:22px;line-height:1}
-  .readout .price small{
-    display:block;font-family:var(--mono);font-weight:400;font-size:9px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px;
-  }
-  .readout .renders{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
-  .readout .renders b{display:block;color:var(--mint);font-size:16px;font-weight:500;letter-spacing:0;margin-top:2px}
   .ctl-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 6px}
   .seg{display:flex;flex-wrap:wrap;gap:8px}
   #tierSeg button{width:46px;justify-content:center}
@@ -219,10 +207,12 @@
     font-family:var(--mono);font-size:10.5px;color:var(--mint);
     background:#0A101E;border:1px solid var(--line);border-radius:9px;
     padding:0 12px;height:38px;line-height:38px;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    overflow:hidden;white-space:nowrap;
+    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    font-size:10px;letter-spacing:-.1px;
   }
   .state-out b{color:var(--muted);font-weight:400}
-  .about{padding:24px}
+  .about{min-width:0;padding:24px}
   .about ul{list-style:none;margin:2px 0 20px}
   .about li{position:relative;padding-left:22px;margin-bottom:12px;color:var(--muted);font-size:15px}
   .about li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:3px;background:var(--amber)}
@@ -426,10 +416,6 @@
                 <div class="seg"><button id="topperBtn" aria-pressed="true">🕯 Candles</button></div>
               </div>
               <p class="state-out" id="stateOut"></p>
-              <div class="readout" id="readout">
-                <span class="price" id="price">RM 0<small>Live price from state</small></span>
-                <span class="renders">Repaints this session<b id="renders">0</b></span>
-              </div>
             </div>
             <div class="about">
               <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px">This widget is a miniature of the real thing: in AriGateaux, every cake preview is <strong style="color:var(--text)">drawn from state at runtime with Flutter CustomPainter</strong> - no image assets anywhere. What I built as Group Leader of the 3-person team:</p>
